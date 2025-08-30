@@ -1,0 +1,16 @@
+<div class="flex-d flex-column justify-content-center align-items-center">
+  <p class="fs-2">Arrecadação Congresso 2025</p>
+  <div class="my-5">
+    <app-grafico-pizza />
+  </div>
+  <div class="d-flex flex-column justify-content-center align-items-center">
+    <p class="fs-4 text-center">Objetivo: {{ meta | currency : "BRL" : "symbol" : "1.2-2" }}</p>
+    <p class="fs-4 text-center">
+      Arrecadado: {{ arrecadado() | currency : "BRL" : "symbol" : "1.2-2" }}
+    </p>
+    <p class="fs-4 text-center">
+      Último lançamento: {{ ultimoLancamento()?.data | date : "dd/MM/yyyy HH:mm" }} por
+      {{ ultimoUsuario() }}
+    </p>
+  </div>
+</div>

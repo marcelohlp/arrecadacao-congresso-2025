@@ -1,0 +1,23 @@
+<div class="container">
+  <app-card>
+    <p class="fs-1 text-center">Arrecadação Congresso 2025</p>
+    <div class="row row-cols-1 row-cols-md-2 p-5">
+      <app-grafico-pizza />
+      <div class="d-flex flex-column justify-content-center align-items-center">
+        <p class="fs-3 text-center">
+          {{ data() | date : "d 'de' MMMM 'de' y" : "pt-BR" }}
+        </p>
+        <p class="fs-3 text-center">Objetivo: {{ meta | currency : "BRL" : "symbol" : "1.2-2" }}</p>
+        <p class="fs-3 text-center">
+          Arrecadado: {{ arrecadado() | currency : "BRL" : "symbol" : "1.2-2" }}
+        </p>
+        <p class="fs-3 text-center">
+          Restante: {{ restante() | currency : "BRL" : "symbol" : "1.2-2" }}
+        </p>
+        <p class="fs-3 text-center">
+          Último lançamento: {{ ultimoLancamento()?.data | date : "dd/MM/yyyy HH:mm" }}
+        </p>
+      </div>
+    </div>
+  </app-card>
+</div>

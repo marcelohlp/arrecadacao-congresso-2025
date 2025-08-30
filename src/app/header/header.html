@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <div class="d-flex justify-content-center align-items-center gap-3">
+      <a class="navbar-brand" href="#">ARRECADAÇÃO</a>
+      @if (usuarioAutenticado()) {
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="['/lancamentos']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+            >Lançamentos
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            [routerLink]="['/relatorio']"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+            >Relatório
+          </a>
+        </li>
+      </ul>
+      }
+    </div>
+
+    @if (usuarioAutenticado()) {
+    <div class="d-flex justify-content-center align-items-center gap-3">
+      <p class="fs-6 m-0">{{ usuario() }}</p>
+      <button class="btn btn-outline-primary" type="submit" (click)="sair()">Sair</button>
+    </div>
+    } @else {
+    <a class="btn btn-outline-primary" [routerLink]="['/auth']">Entrar </a>
+    }
+  </div>
+</nav>
